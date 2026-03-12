@@ -1,0 +1,658 @@
+/* ============================================================
+   Global Design Tokens
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg:         #0d1117;
+  --surface:    #161b22;
+  --border:     #30363d;
+  --text:       #e6edf3;
+  --muted:      #8b949e;
+  --accent:     #58a6ff;
+  --green:      #3fb950;
+  --red:        #f85149;
+  --yellow:     #d29922;
+  --nse:        #1a73e8;
+  --bse:        #e06c00;
+  --radius:     12px;
+  --shadow:     0 4px 24px rgba(0,0,0,0.45);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration: underline; }
+code { font-family: 'Space Mono', monospace; }
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+}
+.header-inner { max-width: 1200px; margin: 0 auto; }
+
+.site-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+.site-subtitle {
+  color: var(--muted);
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+}
+
+.dashboard {
+  flex: 1;
+  max-width: 1200px;
+  margin: 2rem auto;
+  width: 100%;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   Card Base
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.card-icon { font-size: 1.3rem; }
+.card-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex: 1;
+  color: var(--text);
+}
+
+/* ============================================================
+   Shared Utilities
+   ============================================================ */
+.demo-notice {
+  font-size: 0.78rem;
+  color: var(--yellow);
+  background: rgba(210,153,34,0.1);
+  border: 1px solid rgba(210,153,34,0.25);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.5;
+}
+.demo-notice a { color: var(--yellow); }
+
+.loader { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 1rem; }
+.error-msg { color: var(--red); font-size: 0.9rem; }
+
+/* ============================================================
+   Weather Card
+   ============================================================ */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+.search-input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s;
+}
+.search-btn:hover { opacity: 0.85; }
+
+.weather-body { display: flex; flex-direction: column; gap: 1rem; }
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.weather-icon { font-size: 3rem; }
+.weather-city { font-size: 1.1rem; font-weight: 600; }
+.weather-desc { color: var(--muted); font-size: 0.875rem; margin-top: 0.2rem; }
+
+.weather-temp {
+  font-family: 'Space Mono', monospace;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.weather-stats {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.stat { display: flex; flex-direction: column; gap: 0.2rem; }
+.stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-value { font-size: 1rem; font-weight: 600; }
+
+.temp-chart-wrap {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+}
+
+.temp-chart-title {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.5rem 0;
+}
+
+.temp-chart-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 80px;
+}
+
+.temp-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 3px;
+}
+
+.temp-col-val {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.temp-col-bar-track {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+}
+
+.temp-col-bar {
+  width: 100%;
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+  opacity: 0.75;
+  min-height: 4px;
+  transition: height 0.4s ease;
+}
+
+.temp-col-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Stock Card
+   ============================================================ */
+.refresh-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  font-family: inherit;
+}
+.refresh-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.index-subtitle {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: -0.25rem 0 1rem 0;
+  letter-spacing: 0.04em;
+}
+
+.index-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0;
+}
+
+.index-price {
+  font-size: 2.4rem;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.index-change {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.index-meta {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.up { color: var(--green); font-weight: 600; }
+.down { color: var(--red); font-weight: 600; }
+
+.update-time { font-size: 0.75rem; color: var(--muted); text-align: right; }
+
+/* ============================================================
+   Dawn News Card
+   ============================================================ */
+.news-favicon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding-right: 4px;
+}
+.news-list::-webkit-scrollbar { width: 5px; }
+.news-list::-webkit-scrollbar-track { background: transparent; }
+.news-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.news-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(48,54,61,0.5);
+}
+.news-item:last-child { border-bottom: none; }
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.news-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(88,166,255,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(88,166,255,0.25);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+.news-time {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.news-india-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(255,153,0,0.12);
+  color: #f90;
+  border: 1px solid rgba(255,153,0,0.3);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+.news-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.15s;
+}
+.news-title:hover { color: var(--accent); }
+
+.news-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.3rem 0 0 0;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   The Hindu Card
+   ============================================================ */
+.hindu-tabs {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.hindu-tab {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.hindu-tab:hover { color: var(--text); border-color: var(--text); }
+.hindu-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.news-item-inner {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.news-thumb {
+  width: 72px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.news-body { flex: 1; min-width: 0; }
+
+.hindu-cat {
+  background: rgba(180,20,20,0.12);
+  color: #e04040;
+  border: 1px solid rgba(180,20,20,0.25);
+}
+
+.news-premium-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(212,170,0,0.15);
+  color: #c9a800;
+  border: 1px solid rgba(212,170,0,0.35);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   LeetCode Daily Question Card
+   ============================================================ */
+.lc-favicon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  border-radius: 3px;
+}
+.lc-card .card-header h2 {
+  font-size: 1rem;
+}
+.lc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.lc-date {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0;
+}
+.lc-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.lc-title:hover {
+  color: var(--accent);
+}
+.lc-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.lc-difficulty {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.lc-tag {
+  font-size: 0.68rem;
+  background: rgba(128,128,128,0.1);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+.lc-solve-btn {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.lc-solve-btn:hover {
+  text-decoration: underline;
+}
+.lc-today {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.lc-history {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+}
+.lc-history-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.lc-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.lc-history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+}
+.lc-history-date {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+.lc-history-num {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lc-history-title {
+  color: var(--text);
+  text-decoration: none;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lc-history-title:hover {
+  color: var(--accent);
+}
+
+/* ============================================================
+   C++ Tips Card
+   ============================================================ */
+.tip-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.tip-body { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.tip-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: #79c0ff;
+  overflow-x: auto;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.tip-detail { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+.tip-source { font-size: 0.78rem; color: #6e7681; }
+
+.tip-nav {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.45rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s, color 0.2s;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 600px) {
+  .site-title { font-size: 1.3rem; }
+  .dashboard { grid-template-columns: 1fr; padding: 0 1rem; margin: 1rem auto; }
+  .weather-temp { font-size: 2.5rem; }
+  .weather-stats { flex-wrap: wrap; gap: 1rem; }
+}
